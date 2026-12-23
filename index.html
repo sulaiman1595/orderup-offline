@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="./app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Order Up Offline"><title>Order Up!! To Go</title>
+<!-- Original launcher icon from orderup-1.65.apk: res/drawable/icon_freemium.png. -->
+<link rel="apple-touch-icon" sizes="114x114" href="./apple-touch-icon.png?v=073dd39beca1f0ce">
+<link rel="icon" type="image/png" sizes="114x114" href="./apple-touch-icon.png?v=073dd39beca1f0ce">
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#050706;color:#f4f0df}*{box-sizing:border-box}html,body,main{margin:0;width:100%;height:100%;overflow:hidden}button{cursor:pointer;border:0;border-radius:8px;padding:12px 22px;background:#e7b556;color:#201a10;font:600 16px system-ui}button:disabled{opacity:.65;cursor:wait}button:focus-visible{outline:3px solid #fff;outline-offset:4px}[hidden]{display:none!important}
+.game-surface{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#050706}canvas{display:block;width:min(100vw,150vh);height:min(100vh,66.666667vw);width:min(100dvw,150dvh);height:min(100dvh,66.666667dvw);touch-action:none;background:#080a09;flex:none}
+.motion-active .game-surface{bottom:76px}.motion-active canvas{width:min(100dvw,calc((100dvh - 76px)*1.5));height:min(calc(100dvh - 76px),66.666667dvw)}.playing.motion-active .viewport-controls{opacity:1}.motion-controls{width:min(280px,50vw);padding:7px 10px;border-radius:8px;background:#202724ee}.motion-controls label{display:flex;align-items:center;gap:10px;font-size:13px}.motion-controls input{width:100%;min-width:0;accent-color:#e7b556}.motion-controls p{margin:3px 0 0;color:#c3c7b9;font-size:11px;text-align:center}.motion-controls #shake{width:100%;justify-content:center}.viewport-controls{display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:3}.viewport-controls button{display:flex;align-items:center;gap:8px;padding:9px 13px;background:#202724dc;border:1px solid #69705c;color:#f4f0df;font-size:13px;box-shadow:0 2px 12px #0004}.viewport-controls svg{width:18px;height:18px}.playing .viewport-controls{opacity:.55;transition:opacity .15s}.playing .viewport-controls:hover,.playing .viewport-controls:focus-within{opacity:1}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.activity-indicator{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#151918ee;border-radius:8px;color:#f4f0df;font-size:14px;pointer-events:none}.loading-spinner{width:16px;height:16px;border:2px solid #454c40;border-top-color:#e7b556;border-radius:50%;animation:loading-turn 1s linear infinite}
+@keyframes loading-turn{to{transform:rotate(360deg)}}@keyframes loading-sweep{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.loading-spinner,.loading-meter progress:indeterminate{animation:none}.playing .viewport-controls,.loading-meter progress::-webkit-progress-value{transition:none}}
+.viewport-controls{display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px)}
+.tutorial-overlay{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(68px,env(safe-area-inset-bottom));z-index:3;max-width:calc(100vw - 24px)}.tutorial-overlay button{padding:10px 18px;box-shadow:0 2px 12px #0004}
+#fullscreen.native-fullscreen{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+</style>
+<link rel="stylesheet" href="./loading.css?v=073dd39beca1f0ce">
+<link rel="stylesheet" href="./dialogs.css?v=073dd39beca1f0ce">
+<link rel="preload" as="image" href="./art/logo.png?v=073dd39beca1f0ce" fetchpriority="high">
+<main>
+ <p id="status" class="sr-only" role="status">Checking saved game files…</p>
+ <div class="game-surface">
+  <canvas width="960" height="640" aria-label="Order Up game"></canvas>
+  <section id="loading-panel" class="loading-panel" aria-labelledby="loading-title" data-stage="files">
+   <div class="loading-layout">
+    <div class="loading-art">
+     <h1><img class="loading-logo" src="./art/logo.png?v=073dd39beca1f0ce" width="597" height="460" alt="Order Up!! To Go" fetchpriority="high"></h1>
+     <img class="loading-character" src="./art/inspector.png?v=073dd39beca1f0ce" width="368" height="389" alt="" aria-hidden="true">
+     <p class="loading-speech" aria-hidden="true">Everything<br>in order?</p>
+    </div>
+    <div class="loading-card">
+     <div class="ticket-header"><span>Welcome, chef!</span><span class="ticket-number">ORDER No. 01</span></div>
+     <h2 id="loading-title">Checking the pantry…</h2>
+     <p id="loading-detail">The game will start automatically.</p>
+     <div id="loading-meter" class="loading-meter">
+      <div class="loading-meta"><span id="loading-amount">0%</span><span id="loading-elapsed">0 seconds elapsed</span></div>
+      <progress id="loading-progress" max="100" value="0" aria-labelledby="loading-title"></progress>
+      <ol class="loading-stages" aria-label="Loading stages"><li>Load</li><li>Prepare</li><li>Play</li></ol>
+     </div>
+     <button id="start" hidden>Reload to retry</button>
+     <div class="ticket-controls">
+      <p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 2v7m-6 0h12"/></svg><strong>Click &amp; drag</strong>Chop, flip &amp; serve.</p>
+      <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4-5 5 5 5M3 9h11a6 6 0 0 1 0 12h-3"/></svg><strong>Right-click or Esc</strong>Go back or pause.</p>
+     </div>
+     <p class="save-hint">Your progress saves on this device.</p>
+    </div>
+   </div>
+  </section>
+  <div id="activity-indicator" class="activity-indicator" hidden role="status"><span class="loading-spinner" aria-hidden="true"></span><span>Loading…</span></div>
+ </div>
+ <div class="viewport-controls"><button id="fullscreen" type="button" hidden aria-label="Enter full screen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg><span id="fullscreen-label">Full screen</span></button><div id="motion-controls" class="motion-controls" hidden><div id="tilt-control" hidden><label for="tilt">Tilt<input id="tilt" type="range" min="-1" max="1" step="0.01" value="0" aria-label="Tilt the knife"></label><p>Drag to set the knife angle</p></div><div id="shake-control" hidden><button id="shake" type="button">Shake</button><p>Click repeatedly to shake</p></div></div></div>
+ <section id="tutorial-overlay" class="tutorial-overlay" aria-label="Tutorial controls" hidden><button id="skip-tutorial" type="button">Skip Tutorial</button></section>
+ <dialog id="notice" aria-labelledby="notice-title">
+  <header class="notice-header">
+   <div><h2 id="notice-title" tabindex="-1"></h2><p id="notice-summary" hidden></p></div>
+   <img class="notice-logo" src="./art/logo.png?v=073dd39beca1f0ce" alt="" width="597" height="460">
+  </header>
+  <div id="notice-body" tabindex="0"></div>
+  <footer class="notice-footer"><button id="notice-close" type="button">Continue</button></footer>
+ </dialog>
+</main>
+<script type="module" src="./offline-start.js"></script>
+</html>

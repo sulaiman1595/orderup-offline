@@ -1,0 +1,154 @@
+{
+  "achievements": [
+    {
+      "id": 13,
+      "title": "Perfect 4",
+      "description": "Score four Perfect grades for a party of four."
+    },
+    {
+      "id": 14,
+      "title": "Patron Pleaser",
+      "description": "Get a Spice Bonus from any Special Guest."
+    },
+    {
+      "id": 15,
+      "title": "Impressive Indeed",
+      "description": "Serve all Perfect food for the Food Critic."
+    },
+    {
+      "id": 16,
+      "title": "Fire Fighter",
+      "description": "Put out a kitchen fire."
+    },
+    {
+      "id": 17,
+      "title": "Pest Patrol",
+      "description": "Fight off a Rat invasion."
+    },
+    {
+      "id": 18,
+      "title": "Squeaky Clean",
+      "description": "Please the health inspector with clean dishes."
+    },
+    {
+      "id": 19,
+      "title": "Spice Merchant",
+      "description": "Purchase a Spice from any 3 restaurants."
+    },
+    {
+      "id": 20,
+      "title": "Piggy Bank",
+      "description": "Earn 10,000 Silver Coins."
+    },
+    {
+      "id": 21,
+      "title": "Money Bags",
+      "description": "Earn 100,000 Silver Coins."
+    },
+    {
+      "id": 22,
+      "title": "Full Menu",
+      "description": "Unlock all recipes on any menu board."
+    },
+    {
+      "id": 23,
+      "title": "Gold Star",
+      "description": "Earn a gold star at any restaurant."
+    },
+    {
+      "id": 24,
+      "title": "Empire!",
+      "description": "Purchase any single restaurant."
+    },
+    {
+      "id": 25,
+      "title": "Grease Jockey",
+      "description": "Serve all 12 items on Burger Faces menu."
+    },
+    {
+      "id": 26,
+      "title": "On a Roll",
+      "description": "Serve hot and perfect food to 5 consecutive tables."
+    },
+    {
+      "id": 27,
+      "title": "Spotless",
+      "description": "Perfect YARP Cleanliness rating for 20 straight days."
+    },
+    {
+      "id": 28,
+      "title": "Dusty's Burnt Bonus",
+      "description": "Earn Dusty Keister's Bonus."
+    },
+    {
+      "id": 29,
+      "title": "Steakula's Rare Fare",
+      "description": "Earn Count Steakula's Bonus."
+    },
+    {
+      "id": 30,
+      "title": "Special Treatment",
+      "description": "Unlock all Chef Specials on any menu."
+    },
+    {
+      "id": 31,
+      "title": "Making the Grade",
+      "description": "Impress the Food Critic at any 3 restaurants."
+    },
+    {
+      "id": 32,
+      "title": "Spice Master",
+      "description": "Purchase at least 1 of every Spice in the Market."
+    },
+    {
+      "id": 33,
+      "title": "Fast Food Friend",
+      "description": "Cook alongside Crispin in Burger Face."
+    },
+    {
+      "id": 34,
+      "title": "Grabbing Headlines",
+      "description": "Save 60 of Nugget's newspapers."
+    },
+    {
+      "id": 35,
+      "title": "Hired Help",
+      "description": "Hire any Assistant Chef."
+    },
+    {
+      "id": 36,
+      "title": "Monkey Business",
+      "description": "Use Jinkies to cook 150 ingredients."
+    },
+    {
+      "id": 37,
+      "title": "Dirty Dozen",
+      "description": "Use all 12 Assistant Chefs."
+    },
+    {
+      "id": 38,
+      "title": "Special Ingredient",
+      "description": "Use one of Ned's ingredient of the day."
+    },
+    {
+      "id": 39,
+      "title": "Pepper Chop Master",
+      "description": "Master the Pepper Chop minigame."
+    },
+    {
+      "id": 40,
+      "title": "Carrot Chop Master",
+      "description": "Master the Carrot Chop minigame."
+    },
+    {
+      "id": 41,
+      "title": "Chef De Cuisine",
+      "description": "Chef De Cuisine"
+    },
+    {
+      "id": 42,
+      "title": "Exceptional Cuisine",
+      "description": "Exceptional Cuisine"
+    }
+  ]
+}
